@@ -98,7 +98,7 @@ export default function InputSection({ onProcessData }) {
         rows={4}
         value={rawInput}
         onChange={(e) => setRawInput(e.target.value)}
-        placeholder="Contoh: 75, 80, 82, 85, 90, 95, 140..."
+        placeholder="Contoh: 70, 75, 80, 80, 85, 90, 145..."
         className="w-full p-3.5 bg-[#060B19] border border-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none rounded-xl text-sm text-white placeholder-slate-600 font-mono transition-all"
       />
 
