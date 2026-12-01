@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+
 function GithubMark({ className = 'w-4 h-4' }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -10,12 +12,22 @@ function GithubMark({ className = 'w-4 h-4' }) {
   );
 }
 
+const NAV_TABS = [
+  { id: 'soal1', mobileLabel: 'Deskriptif', desktopLabel: 'Statistik Deskriptif' },
+  { id: 'soal2', mobileLabel: 'Probabilitas', desktopLabel: 'Probabilitas & Bayes' },
+];
+
 export default function Navbar({ activeTab, setActiveTab }) {
   return (
     <>
-      <header className="fixed top-3 sm:top-5 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
-        <div className="pointer-events-auto w-full sm:w-auto sm:max-w-3xl mx-auto flex items-center justify-between sm:justify-center gap-1.5 sm:gap-3 px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded-full bg-slate-900/80 backdrop-blur-2xl border border-white/[0.14] shadow-[0_16px_40px_-10px_rgba(0,0,0,0.75)] ring-1 ring-inset ring-white/[0.06]">
-          {/* Brand Mark */}
+      <motion.header
+        initial={{ y: -24, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed top-3 sm:top-5 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none"
+      >
+        <div className="pointer-events-auto w-full sm:w-auto sm:max-w-3xl mx-auto flex items-center justify-between sm:justify-center gap-1.5 sm:gap-3 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#0B1224]/85 backdrop-blur-2xl border border-slate-700/60 shadow-[0_16px_40px_-10px_rgba(2,6,23,0.85)] ring-1 ring-inset ring-white/[0.05]">
+
           <button
             type="button"
             onClick={() => setActiveTab('soal1')}
@@ -24,7 +36,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
             <svg
               viewBox="0 0 24 24"
               fill="none"
-              className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400 transition-transform duration-300 group-hover:scale-110"
+              className="w-4 h-4 sm:w-5 sm:h-5 text-blue-500 transition-transform duration-300 group-hover:scale-110"
               stroke="currentColor"
               strokeWidth="2.4"
               strokeLinecap="round"
@@ -34,65 +46,58 @@ export default function Navbar({ activeTab, setActiveTab }) {
               <path d="M15 18v-8" />
               <path d="M20 18V5" />
             </svg>
-            <span className="text-[13px] sm:text-[15px] font-semibold tracking-tight text-white">
-              StatProb<span className="text-emerald-400">.</span>
+            <span className="text-[13px] sm:text-[15px] font-bold tracking-tight text-white">
+              StatProb<span className="text-blue-500">.</span>
             </span>
           </button>
 
-          {/* Pembatas Vertikal Kiri */}
-          <span className="hidden sm:block h-5 w-px bg-white/[0.14]" aria-hidden="true" />
+          <span className="hidden sm:block h-5 w-px bg-slate-700/70" aria-hidden="true" />
 
-          {/* Navigasi Tab Kapsul Responsif */}
           <nav
             aria-label="Navigasi Utama"
-            className="flex items-center gap-0.5 sm:gap-1.5 bg-white/[0.04] sm:bg-transparent p-0.5 sm:p-0 rounded-full"
+            className="flex items-center gap-1 bg-[#060B19]/70 p-1 rounded-full border border-slate-800/80"
           >
-            <button
-              type="button"
-              onClick={() => setActiveTab('soal1')}
-              className={`px-2.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 whitespace-nowrap ${
-                activeTab === 'soal1'
-                  ? 'bg-white/[0.15] text-white shadow-sm ring-1 ring-inset ring-white/[0.2]'
-                  : 'text-slate-400 hover:text-white hover:bg-white/[0.06]'
-              }`}
-            >
-              <span className="sm:hidden">Deskriptif</span>
-              <span className="hidden sm:inline">Statistik Deskriptif</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('soal2')}
-              className={`px-2.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 whitespace-nowrap ${
-                activeTab === 'soal2'
-                  ? 'bg-white/[0.15] text-white shadow-sm ring-1 ring-inset ring-white/[0.2]'
-                  : 'text-slate-400 hover:text-white hover:bg-white/[0.06]'
-              }`}
-            >
-              <span className="sm:hidden">Probabilitas</span>
-              <span className="hidden sm:inline">Probabilitas &amp; Bayes</span>
-            </button>
+            {NAV_TABS.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`relative px-3 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 whitespace-nowrap ${
+                    isActive ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="active-nav-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-blue-600 shadow-[0_0_20px_rgba(37,99,235,0.45)]"
+                    />
+                  )}
+                  <span className="relative z-10 sm:hidden">{tab.mobileLabel}</span>
+                  <span className="relative z-10 hidden sm:inline">{tab.desktopLabel}</span>
+                </button>
+              );
+            })}
           </nav>
 
-          {/* Pembatas Vertikal Kanan */}
-          <span className="hidden sm:block h-5 w-px bg-white/[0.14]" aria-hidden="true" />
+          <span className="hidden sm:block h-5 w-px bg-slate-700/70" aria-hidden="true" />
 
-          {/* Tombol GitHub: Ikon Bulat di Mobile, Pil Lengkap di Desktop */}
           <a
             href="https://github.com/KELOMPOK-STATISTIKA"
             target="_blank"
             rel="noreferrer"
             title="GitHub Organization Kelompok 4"
             aria-label="GitHub Kelompok Statistika"
-            className="inline-flex items-center justify-center gap-2 w-8 h-8 md:w-auto md:h-auto md:px-3.5 md:py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white bg-white/[0.05] md:bg-transparent hover:bg-white/[0.1] border border-white/[0.08] md:border-transparent transition-colors shrink-0"
+            className="inline-flex items-center justify-center gap-2 w-8 h-8 md:w-auto md:h-auto md:px-3.5 md:py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white bg-slate-800/60 md:bg-transparent hover:bg-blue-600/20 border border-slate-700/60 md:border-transparent hover:border-blue-500/30 transition-all shrink-0"
           >
-            <GithubMark className="w-4 h-4" />
+            <GithubMark className="w-4 h-4 text-blue-400" />
             <span className="hidden md:inline">GitHub</span>
           </a>
         </div>
-      </header>
+      </motion.header>
 
-      {/* Spacer agar konten utama tidak tertutup floating navbar */}
       <div className="h-16 sm:h-20" aria-hidden="true" />
     </>
   );

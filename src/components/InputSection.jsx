@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import { Upload, Play, RotateCcw, FileSpreadsheet, AlertCircle } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { parseManualInput, parseCSVContent } from '../utils/csvParser';
 
 export default function InputSection({ onProcessData }) {
@@ -68,36 +69,43 @@ export default function InputSection({ onProcessData }) {
   };
 
   return (
-    <section className="p-6 bg-slate-900 border border-slate-800 rounded-2xl shadow-lg">
+    <motion.section
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4 }}
+      className="p-6 bg-[#0B1224] border border-slate-800/90 rounded-2xl shadow-xl shadow-black/30"
+    >
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-2">
         <div>
-          <h2 className="text-lg font-bold text-slate-100">Input Data Numerik</h2>
-          <p className="text-xs text-slate-400">
-            Masukkan angka secara manual (pisahkan dengan koma/spasi) atau unggah file CSV.
+          <h2 className="text-base font-bold text-white">Input Data Numerik</h2>
+          <p className="text-xs text-slate-400 mt-0.5">
+            Masukkan angka manual (pisahkan koma/spasi) atau unggah CSV.
           </p>
         </div>
-        <button
+        <motion.button
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.97 }}
           type="button"
           onClick={handleLoadSample}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700 rounded-lg transition self-start"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/30 rounded-lg transition-colors self-start"
         >
           <FileSpreadsheet className="w-3.5 h-3.5" />
           Muat Contoh CSV
-        </button>
+        </motion.button>
       </div>
 
       <textarea
-        rows={3}
+        rows={4}
         value={rawInput}
         onChange={(e) => setRawInput(e.target.value)}
         placeholder="Contoh: 75, 80, 82, 85, 90, 95, 140..."
-        className="w-full p-3.5 bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:outline-none rounded-xl text-sm text-slate-100 placeholder-slate-600 font-mono"
+        className="w-full p-3.5 bg-[#060B19] border border-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none rounded-xl text-sm text-white placeholder-slate-600 font-mono transition-all"
       />
 
       <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <label className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium rounded-xl border border-slate-700 transition">
-            <Upload className="w-4 h-4 text-emerald-400" />
+          <label className="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 bg-[#0F172A] hover:bg-slate-800 text-slate-200 text-xs font-medium rounded-xl border border-slate-700/80 transition-colors">
+            <Upload className="w-4 h-4 text-blue-400" />
             <span>Pilih File CSV</span>
             <input
               ref={fileInputRef}
@@ -108,38 +116,48 @@ export default function InputSection({ onProcessData }) {
             />
           </label>
           {fileName && (
-            <span className="text-xs text-slate-400 truncate max-w-[180px]">
-              File: <strong className="text-slate-200">{fileName}</strong>
+            <span className="text-xs text-slate-400 truncate max-w-[160px]">
+              File: <strong className="text-blue-300">{fileName}</strong>
             </span>
           )}
         </div>
 
         <div className="flex items-center gap-2">
-          <button
+          <motion.button
+            whileTap={{ scale: 0.96 }}
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium rounded-xl transition"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#0F172A] hover:bg-slate-800 text-slate-300 text-xs sm:text-sm font-medium rounded-xl border border-slate-800 transition-colors"
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw className="w-3.5 h-3.5" />
             Reset
-          </button>
-          <button
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.97 }}
             type="button"
             onClick={handleCalculate}
-            className="inline-flex items-center gap-1.5 px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold rounded-xl shadow-md shadow-emerald-950/50 transition"
+            className="inline-flex items-center gap-1.5 px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-lg shadow-blue-600/25 transition-colors"
           >
-            <Play className="w-4 h-4 fill-current" />
+            <Play className="w-3.5 h-3.5 fill-current" />
             Proses / Hitung
-          </button>
+          </motion.button>
         </div>
       </div>
 
-      {errorMsg && (
-        <div className="mt-3 flex items-center gap-2 text-xs text-rose-400 bg-rose-950/40 border border-rose-900/60 px-3 py-2 rounded-lg">
-          <AlertCircle className="w-4 h-4 shrink-0" />
-          <span>{errorMsg}</span>
-        </div>
-      )}
-    </section>
+      <AnimatePresence>
+        {errorMsg && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="mt-3 flex items-center gap-2 text-xs text-rose-400 bg-rose-950/40 border border-rose-900/60 px-3 py-2 rounded-lg overflow-hidden"
+          >
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{errorMsg}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.section>
   );
 }
